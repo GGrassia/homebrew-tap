@@ -3,11 +3,12 @@ class Rawarch < Formula
   homepage "https://github.com/GGrassia/rawarch"
   # URL git (non tarball): funziona anche finché il repo è privato, con le credenziali git dell'utente
   url "https://github.com/GGrassia/rawarch.git",
-      tag:      "v1.0.0",
-      revision: "8839c9ef82e3e5ee56dcb151b0337cf057a71492"
+      tag:      "v1.1.0",
+      revision: "d47e56ff6ee6848aeb5e432ed43d157c77b32900"
   head "https://github.com/GGrassia/rawarch.git", branch: "main"
 
   depends_on "ggrassia/tap/licmt"
+  depends_on "ggrassia/tap/openzl" # zli: codec predefinito da rawarch 1.1.0
   depends_on "python@3.13"
 
   def install
@@ -23,13 +24,14 @@ class Rawarch < Formula
 
   def caveats
     <<~EOS
-      rawarch trova licmt nel PATH (#{Formula["ggrassia/tap/licmt"].opt_bin}/licmt).
+      rawarch trova licmt e zli nel PATH (#{Formula["ggrassia/tap/licmt"].opt_bin}/licmt,
+      #{Formula["ggrassia/tap/openzl"].opt_bin}/zli).
       Prima di affidarti a questo Mac, ripristina qui un archivio creato su un'altra macchina.
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/rawarch --version")
-    system libexec/"bin/python", "-c", "import rawpy, numpy, tifffile, pidng"
+    system libexec/"bin/python", "-c", "import rawpy, numpy, tifffile, PIL, send2trash, rawarch_vendor.pidng"
   end
 end
