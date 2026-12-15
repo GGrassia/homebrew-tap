@@ -4,7 +4,7 @@ cask "rawarch" do
 
   url "https://github.com/GGrassia/rawarch.git",
       using: :git,
-      revision: "078560fe85051d09008a7bd316a6212f8f7e0a5a"
+      revision: "b020ff6fae58edec37a1b09fbaf8afd8429cad45"
   name "Rawarch"
   desc "Compact archiving of camera RAW (restore to DNG) and TIFF files (lossless)"
   homepage "https://github.com/GGrassia/rawarch"
