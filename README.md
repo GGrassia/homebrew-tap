@@ -7,7 +7,7 @@ Tap Homebrew personale con casks per app macOS e formule per strumenti da riga d
 | Nome | Tipo | Descrizione | Sorgente |
 |---|---|---|---|
 | `rawarch` | cask | App macOS Rawarch: archivia RAW e TIFF in archivi `.rawa` e li ripristina come DNG o TIFF | [GGrassia/rawarch](https://github.com/GGrassia/rawarch) |
-| `rmsync` | cask | App macOS RMsync: trasferisce file da e verso un reMarkable via USB | [GGrassia/RMsync](https://github.com/GGrassia/RMsync) |
+| `quickstoragerm` | cask | App macOS QuickStorageRM: trasferisce file da e verso un reMarkable via USB | [GGrassia/QuickStorageRM](https://github.com/GGrassia/QuickStorageRM) |
 | `licmt` | formula | Compressore lossless per dati Bayer delle fotocamere | [GGrassia/licmt](https://github.com/GGrassia/licmt) |
 | `openzl` | formula | CLI `zli` di OpenZL (Meta), codec predefinito di rawarch | [facebook/openzl](https://github.com/facebook/openzl) |
 
@@ -17,7 +17,7 @@ I nuovi progetti verranno aggiunti a questa tabella e nella cartella `Casks/` o 
 
 [CaskHub](https://caskhub.app/) è un'app macOS gratuita e open source che offre un'interfaccia grafica per Homebrew Cask, senza dover usare il terminale. Esegue il vero `brew`, quindi quello che installi da CaskHub resta gestibile anche da riga di comando, e viceversa.
 
-Requisiti: macOS 15.6 o successivo e Homebrew (CaskHub può installarlo guidandoti se manca). CaskHub gestisce solo i **cask**, non le formule: `rawarch` e `rmsync` si installano da lì, mentre `licmt`, `openzl` e `go` arrivano automaticamente come dipendenze o si installano da Terminale.
+Requisiti: macOS 15.6 o successivo e Homebrew (CaskHub può installarlo guidandoti se manca). CaskHub gestisce solo i **cask**, non le formule: `rawarch` e `quickstoragerm` si installano da lì, mentre `licmt`, `openzl` e `go` arrivano automaticamente come dipendenze o si installano da Terminale.
 
 I cask di un tap di terze parti non compaiono in Discover, Top Charts o nelle categorie di CaskHub: dopo aver aggiunto `ggrassia/tap` li trovi nella sezione **Taps** (e nella ricerca).
 
@@ -37,15 +37,15 @@ I cask di un tap di terze parti non compaiono in Discover, Top Charts o nelle ca
    brew install --cask ggrassia/tap/rawarch
    ```
 
-   Per RMsync il comando è `brew install --cask ggrassia/tap/rmsync`.
+   Per QuickStorageRM il comando è `brew install --cask ggrassia/tap/quickstoragerm`.
 
    CaskHub riconosce il comando, aggiunge il tap `ggrassia/tap` e propone di installare il cask con una finestra "Install <cask>?" che avvisa che il cask viene da `ggrassia/tap`, non da Homebrew, e che installarlo autorizza Homebrew a eseguire il suo codice su questo Mac. In alternativa puoi incollare `ggrassia/tap` (o l'URL `https://github.com/GGrassia/homebrew-tap`), cliccare **Add Tap**, scegliere il cask dalla sezione **Taps** e cliccare **Install**: in questo caso compare l'avviso "Trust and install <cask> from ggrassia/tap?".
 5. Clicca **Install** per confermare. Da quel momento Homebrew è autorizzato a caricare il cask ed eseguire il suo script di compilazione su questo Mac.
-6. Attendi il completamento. Per i cask che compilano in locale, come `rawarch` e `rmsync`, la prima installazione richiede alcuni minuti (circa 4-5 minuti per `rawarch`, qualche minuto per `rmsync`): CaskHub mostra lo stato, ma può restare a lungo sulla fase di installazione senza messaggi nuovi, ed è normale. Non chiudere CaskHub durante la compilazione.
+6. Attendi il completamento. Per i cask che compilano in locale, come `rawarch` e `quickstoragerm`, la prima installazione richiede alcuni minuti (circa 4-5 minuti per `rawarch`, qualche minuto per `quickstoragerm`): CaskHub mostra lo stato, ma può restare a lungo sulla fase di installazione senza messaggi nuovi, ed è normale. Non chiudere CaskHub durante la compilazione.
    - Se l'app da installare è aperta, chiudila e riprova: Homebrew si ferma per non sovrascrivere un'app in uso.
    - Se macOS chiede il permesso **App Management**, abilitalo in Impostazioni di Sistema → Privacy e Sicurezza → App Management per CaskHub (o per il Terminale, se usi Homebrew da riga di comando), poi riprova.
    - Se CaskHub segnala che il tap non è affidabile per le dipendenze del cask, esegui una volta da Terminale `brew trust ggrassia/tap` e riprova da CaskHub.
-   - Al primo avvio di `rmsync` macOS può chiedere il permesso **Rete locale**: consentilo, altrimenti l'app non riesce a raggiungere il tablet.
+   - Al primo avvio di `quickstoragerm` macOS può chiedere il permesso **Rete locale**: consentilo, altrimenti l'app non riesce a raggiungere il tablet.
 7. Al termine l'app è in `/Applications`. La trovi anche in CaskHub sotto **Taps** e **Library → Installed**.
 
 ### Aggiornare e disinstallare con CaskHub
@@ -70,7 +70,7 @@ Cask:
 
 ```bash
 brew install --cask ggrassia/tap/rawarch
-brew install --cask ggrassia/tap/rmsync
+brew install --cask ggrassia/tap/quickstoragerm
 ```
 
 Formule:
@@ -84,11 +84,11 @@ brew install ggrassia/tap/openzl
 
 ```bash
 brew update && brew upgrade --cask rawarch     # oppure: brew upgrade
-brew update && brew upgrade --cask rmsync
+brew update && brew upgrade --cask quickstoragerm
 brew reinstall --cask rawarch                  # ricompila l'app da zero
-brew reinstall --cask rmsync
+brew reinstall --cask quickstoragerm
 brew uninstall --cask rawarch
-brew uninstall --cask rmsync
+brew uninstall --cask quickstoragerm
 brew autoremove                                # facoltativo: rimuove le dipendenze non più usate
 ```
 
@@ -113,12 +113,12 @@ Controlla che non sia più avanzato niente: `brew list --versions rawarch` non d
 
 ## Come funzionano i cask di questo tap
 
-- I cask di `rawarch` e `rmsync` usano un URL git con `revision:`: il commit pinna esattamente i sorgenti e git ne verifica l'integrità, per questo non c'è un `sha256` dell'archivio (Homebrew mostra un avviso "No checksum defined", è innocuo).
+- I cask di `rawarch` e `quickstoragerm` usano un URL git con `revision:`: il commit pinna esattamente i sorgenti e git ne verifica l'integrità, per questo non c'è un `sha256` dell'archivio (Homebrew mostra un avviso "No checksum defined", è innocuo).
 - Il cask di `rawarch` esegue uno script di compilazione locale (`preflight_steps`) che crea un virtualenv temporaneo, installa le dipendenze di build, compila l'app con PyInstaller e la installa in `/Applications` tramite l'artifact `app`. Non viene installato nessun comando da terminale: solo l'app in Applicazioni.
-- Il cask di `rmsync` dipende dalla formula `go` e usa `packaging/build-homebrew.sh`: compila CLI e GUI con Go/Fyne in una cache temporanea dentro lo staged tree, genera `RMsync.app` (con `NSLocalNetworkUsageDescription` per il permesso Rete locale) e la installa in `/Applications`. Anche qui non viene installato nessun comando da terminale.
+- Il cask di `quickstoragerm` dipende dalla formula `go` e usa `packaging/build-homebrew.sh`: compila CLI e GUI con Go/Fyne in una cache temporanea dentro lo staged tree, genera `QuickStorageRM.app` (con `NSLocalNetworkUsageDescription` per il permesso Rete locale) e la installa in `/Applications`. Anche qui non viene installato nessun comando da terminale.
 - Poiché le app sono compilate sul Mac dell'utente non hanno la quarantena di Gatekeeper e si aprono al doppio clic, anche se non sono firmate con un Developer ID. Su Apple Silicon compilano per arm64, su Intel per x86-64.
-- La prima installazione è più lenta delle app Homebrew normali: per `rawarch` scarica le wheel da PyPI e compila `zli` e `licmt`, per `rmsync` scarica le dipendenze Go/Fyne e la CLI di Fyne, quindi richiede qualche minuto. Le installazioni successive sono più rapide ma ogni aggiornamento ricompila l'app.
-- Le app compilate includono l'icona del progetto (`packaging/Rawarch.icns` per Rawarch, `assets/icon.png` per RMsync); per Rawarch i test di fumo vengono eseguiti prima di considerare la build riuscita.
+- La prima installazione è più lenta delle app Homebrew normali: per `rawarch` scarica le wheel da PyPI e compila `zli` e `licmt`, per `quickstoragerm` scarica le dipendenze Go/Fyne e la CLI di Fyne, quindi richiede qualche minuto. Le installazioni successive sono più rapide ma ogni aggiornamento ricompila l'app.
+- Le app compilate includono l'icona del progetto (`packaging/Rawarch.icns` per Rawarch, `assets/icon.png` per QuickStorageRM); per Rawarch i test di fumo vengono eseguiti prima di considerare la build riuscita.
 
 ## Formule
 
@@ -147,4 +147,4 @@ Per aggiornare la lista dei pacchetti in CaskHub non serve altro: CaskHub legge 
 
 ## Note
 
-Questo è un tap personale, non un tap ufficiale Homebrew. I pacchetti sono compilati in locale e non firmati con un Developer ID Apple; il codice di rawarch, rmsync e licmt è in gran parte vibe-coded (vedi i rispettivi README). Fidati dei test, non dell'autore.
+Questo è un tap personale, non un tap ufficiale Homebrew. I pacchetti sono compilati in locale e non firmati con un Developer ID Apple; il codice di rawarch, quickstoragerm e licmt è in gran parte vibe-coded (vedi i rispettivi README). Fidati dei test, non dell'autore.
