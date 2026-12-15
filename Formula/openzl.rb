@@ -10,9 +10,19 @@ class Openzl < Formula
   depends_on "cmake" => :build # xgboost (deps/xgboost) si compila con cmake
 
   def install
+    # Su alcuni Command Line Tools di macOS clang non trova gli header libc++ dell'SDK:
+    # passiamoglieli e lasciamo che anche CMake (xgboost) veda CXXFLAGS.
+    sdk_headers = Pathname(Utils.safe_popen_read("xcrun", "--show-sdk-path").chomp)/"usr/include/c++/v1"
+    if sdk_headers.join("sstream").file? && !Pathname("/Library/Developer/CommandLineTools/usr/include/c++/v1/sstream").file?
+      ENV.append "CXXFLAGS", "-isystem #{sdk_headers}"
+      inreplace "Makefile", "unexport CXXFLAGS", "# CXXFLAGS kept exported for CMake dependencies"
+    end
     # Stesso comando di rawarch/packaging/build.py: zli è collegato staticamente a zstd, lz4 e xgboost
     system "make", "zli"
-    bin.install "zli"
+    # make creates zli as a symlink into cachedObjs/: install the real executable, not the link.
+    zli = Pathname("zli")
+    zli = zli.realpath if zli.symlink?
+    bin.install zli => "zli"
     doc.install "README.md"
   end
 
