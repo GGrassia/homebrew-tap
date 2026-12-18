@@ -4,12 +4,13 @@ cask "rawarch" do
 
   url "https://github.com/GGrassia/rawarch.git",
       using: :git,
-      revision: "4cfc36bc323191a17aca63f84ea8e82307ce3155"
+      revision: "ce0b4dfe3f204d164c02ddf2fc6ead4484e37951"
   name "Rawarch"
   desc "Compact archiving of camera RAW (restore to DNG) and TIFF files (lossless)"
   homepage "https://github.com/GGrassia/rawarch"
 
   depends_on formula: "python@3.12"
+  depends_on formula: "expat"
   depends_on formula: "ggrassia/tap/licmt"
   depends_on formula: "ggrassia/tap/openzl"
 
@@ -22,6 +23,7 @@ cask "rawarch" do
           "{{HOMEBREW_PREFIX}}/opt/python@3.12/bin/python3.12",
           "{{HOMEBREW_PREFIX}}/opt/licmt/bin/licmt",
           "{{HOMEBREW_PREFIX}}/opt/openzl/bin/zli",
+          "{{HOMEBREW_PREFIX}}/opt/expat/lib",
         ],
         chdir: ".",
         writable_paths: ["{{staged_path}}"],
