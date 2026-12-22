@@ -1,10 +1,10 @@
 cask "rawarch" do
-  version "1.2.0"
+  version "1.3.0"
   sha256 :no_check # the git revision below pins the exact source; git verifies the objects
 
   url "https://github.com/GGrassia/rawarch.git",
       using: :git,
-      revision: "ce0b4dfe3f204d164c02ddf2fc6ead4484e37951"
+      revision: "1e69b000f566a27dc2de5b9be91aefce7c437506"
   name "Rawarch"
   desc "Compact archiving of camera RAW (restore to DNG) and TIFF files (lossless)"
   homepage "https://github.com/GGrassia/rawarch"
